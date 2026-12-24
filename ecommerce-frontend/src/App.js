@@ -1,34 +1,24 @@
-import React, { useState } from "react";
+
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import ProductCard from "./components/ProductCard";
-import products from "./data/products";
+import Products from "./pages/Products";
+import ProductDetails from "./pages/ProductDetails";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import "./App.css";
 
 function App() {
-  const [cartCount, setCartCount] = useState(0);
-
-  const handleAddToCart = () => {
-    setCartCount(cartCount + 1);
-  };
-
   return (
     <div>
-      <Navbar cartCount={cartCount} />
-      <h1 className="heading">Products</h1>
-      <div className="product-grid">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            price={product.price}
-            category={product.category}
-            image={product.image}
-            onAddToCart={handleAddToCart}
-          />
-        ))}
-      </div>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Products />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Routes>
     </div>
   );
 }
-
 export default App;
